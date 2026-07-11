@@ -17,8 +17,13 @@ const PORT = 3000;
 const accessLogStream = fs.createWriteStream(path.join(__dirname, 'access.log'), {
     flags: 'a'
 });
-const privateKey = fs.readFileSync('server.key');
-const certificate = fs.readFileSync('server.cert');
+let privateKey, certificate;
+try {
+    privateKey = fs.readFileSync('server.key');
+    certificate = fs.readFileSync('server.cert');
+} catch (err) {
+    // SSL certs not found, running without HTTPS
+}
 
 app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: false }));

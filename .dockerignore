@@ -1,0 +1,12 @@
+node_modules
+.git
+.gitignore
+.env
+access.log
+server.cert
+server.key
+nodemon.json
+README.md
+AGENTS.md
+documentation.txt
+vercel.json

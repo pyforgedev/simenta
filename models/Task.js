@@ -28,6 +28,6 @@ const Task = sequelize.define('task', {
         type: DataTypes.ENUM('selesai', 'belum'),
         allowNull: false
     }
-})
+}, { timestamps: true })
 
 module.exports = Task

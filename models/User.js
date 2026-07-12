@@ -14,11 +14,13 @@ const User = sequelize.define('user', {
     },
     email: {
         type: DataTypes.STRING,
-        allowNull: false
+        allowNull: false,
+        unique: true
     },
     npm: {
-        type: DataTypes.INTEGER,
-        allowNull: false
+        type: DataTypes.STRING,
+        allowNull: false,
+        unique: true
     },
     foto_url: {
         type: DataTypes.STRING,
@@ -28,6 +30,6 @@ const User = sequelize.define('user', {
         type: DataTypes.STRING,
         allowNull: false
     },
-})
+}, { timestamps: true })
 
 module.exports = User;

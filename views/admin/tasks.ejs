@@ -36,7 +36,7 @@
             <div class="card-body">
                 <table class="table" id="table1">
                     <thead>
-                        <trs>
+                        <tr>
                             <th>No</th>
                             <th>Mata Kuliah</th>
                             <th>Dosen Pengampu</th>
@@ -59,6 +59,7 @@
                                         <a href="/admin/edit/<%= task.id %>" data-bs-toggle="tooltip" data-bs-placement="left" title="Edit Tugas" class="btn btn-primary btn-sm"><i class="fa fa-pencil-alt"></i></a>
                                         <a href="/admin/detail/<%= task.id %>" data-bs-toggle="tooltip" data-bs-placement="left" title="Lihat Tugas" class="btn btn-warning btn-sm"><i class="fa fa-eye"></i></a>
                                         <form action="/admin/hapus/<%= task.id %>" method="POST">
+                                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                                             <input type="hidden" name="taskId">
                                             <button type="submit" title="Hapus Tugas" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i></button>
                                         </form>

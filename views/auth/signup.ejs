@@ -14,6 +14,7 @@
 
                         <!-- daftar sesi 1 biodata umum -->
                         <form action="/auth/daftar" method="POST" class="needs-validation" novalidate>
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                             <div class="main">
                                 <div class="input-group has-validation mb-2">
                                     <input type="text" placeholder="Nama Lengkap" name="nama" class="form-control" id="validationCustomUsername" aria-describedby="inputGroupPrepend" required>

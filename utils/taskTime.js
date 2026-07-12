@@ -31,11 +31,7 @@ const taskTime = task => {
     }
     
     if(timeLeft > 0) {
-        if (timeLeft > minutesInDay || timeLeft > minutesInHour) {
-            return task.timeLeft = taskTimeLeft();
-        } else {
-            return task.timeLeft = taskTimeLeft();
-        }
+        return task.timeLeft = taskTimeLeft();
     } else {
         if(timeLeft < 0) {
             return timeLate('minutes');

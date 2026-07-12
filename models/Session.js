@@ -1,7 +1,7 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../utils/database');
 
-const Session = sequelize.afterDefine('session', {
+const Session = sequelize.define('session', {
     sid: {
         type: DataTypes.STRING,
         primaryKey: true,

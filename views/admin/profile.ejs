@@ -29,6 +29,7 @@
                     <div class="card-content">
                         <div class="card-body">
                             <form action="/admin/profil/edit" method="POST" id="formProfile">
+                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                                 <div class="row">
                                     <div class="col-md-12 row mb-2">
                                         <div class="col-4">
@@ -83,13 +84,14 @@
                             </form>
 
                             <form action="/admin/profil/change-password" method="POST" class="d-none" id="formPass">
+                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                                 <div class="row">
                                     <div class="col-md-12 row mb-2">
                                         <div class="col-4">
                                             Password Lama
                                         </div>
                                         <div class="col-8">
-                                            <input class="form-control" placeholder="Masukkan Password Lama Anda" name="oldPw" type="text" required>
+                                            <input class="form-control" placeholder="Masukkan Password Lama Anda" name="oldPw" type="password" required>
                                         </div>
                                     </div>
 
@@ -98,7 +100,7 @@
                                             Konfirmasi Password Lama
                                         </div>
                                         <div class="col-8">
-                                            <input class="form-control" placeholder="Masukkan Password Lama Anda Sekali Lagi" name="oldPwConf" type="text" required>
+                                            <input class="form-control" placeholder="Masukkan Password Lama Anda Sekali Lagi" name="oldPwConf" type="password" required>
                                         </div>
                                     </div>
 

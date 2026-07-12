@@ -1,11 +1,23 @@
 <div class="page-heading">
-    <h3>Halaman Beranda Dashboard Admin</h3>
+    <h3>Beranda dashboard</h3>
 </div>
 
 <div class="page-content" style="margin-bottom: 400px;">
     <section class="row">
         <div class="col-12">
-            <p>Selamat Datang di Halaman Utama Admin Dashboard</p>
+            <div class="card">
+                <div class="card-body py-4 px-4">
+                    <div class="d-flex align-items-center">
+                        <div class="avatar avatar-xl me-3">
+                            <img src="<%= user.foto_url ? user.foto_url : '/images/avatar.jpg' %>" alt="Avatar" style="object-fit: cover">
+                        </div>
+                        <div>
+                            <h5 class="mb-1">Selamat datang, <%= user.nama %></h5>
+                            <p class="text-muted mb-0">Kelola semua tugas kuliah Anda dengan mudah</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 </div>

@@ -5,11 +5,11 @@
 </style>
 
 <div class="page-heading">
-    <div class="page-title">
+    <div class="page-title mb-4">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Daftar Tugas Kuliah</h3>
-                <p class="text-subtitle text-muted">Daftar semua tugas kuliah baik yang terselesaikan ataupun belum terselesaikan</p>
+                <h3>Daftar tugas kuliah</h3>
+                <p class="text-subtitle text-muted">Semua tugas kuliah, baik yang sudah selesai maupun yang masih berlangsung</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
@@ -26,15 +26,19 @@
     <section class="section">
         <div class="card">
             <div class="card-header">
-                <div class="row">
-                    <div class="col-6">Tugas Kuliah: <%= tasks.length > 0 ? `${tasks.length} tersisa` : "tidak ada tugas" %></div>
-                    <div class="col-6">
-                        <a class="btn btn-primary" style="float: right;" href="/admin/tambah"><i class="fa fa-plus"></i> Tambah Tugas</a>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="fw-semibold">Tugas kuliah:</span>
+                        <span class="text-secondary ms-2"><%= tasks.length > 0 ? `${tasks.length} tersisa` : "tidak ada tugas" %></span>
                     </div>
+                    <a class="btn btn-primary" href="/admin/tambah">
+                        <i class="fa-solid fa-plus me-2"></i>Tambah tugas
+                    </a>
                 </div>
             </div>
-            <div class="card-body">
-                <table class="table" id="table1">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="table1">
                     <thead>
                         <tr>
                             <th>No</th>
@@ -69,11 +73,15 @@
                             <% } %>
                         <% } else { %>
                             <tr>
-                                <td colspan="5" class="text-center py-5">Tidak ada tugas kuliah untuk saat ini</td>
+                                <td colspan="6" class="text-center py-5">
+                                    <i class="fa-solid fa-inbox text-muted mb-3" style="font-size: 3rem; display: block;"></i>
+                                    <p class="text-muted mb-0">Tidak ada tugas kuliah untuk saat ini</p>
+                                </td>
                             </tr>
                         <% } %>
                     </tbody>
-                </table>
+                    </table>
+                </div>
             </div>
         </div>
 

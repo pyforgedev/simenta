@@ -143,6 +143,51 @@ app.js              → Express server entry, middleware, routes, DB sync
 
 ## Testing
 
+### Unit & Integration Tests
+
+Framework: **Jest** + **Supertest**
+
+```bash
+# Run all tests
+npm test
+
+# Run unit tests only
+npm run test:unit
+
+# Run integration tests only
+npm run test:integration
+
+# Run with coverage report
+npm run test:coverage
+```
+
+**Test structure:**
+```
+__tests__/
+├── setup.js                    # Mock DB (SQLite), Express app factory
+├── unit/
+│   └── taskTime.test.js        # 9 tests: deadline calculation, time left, late detection
+└── integration/
+    ├── auth.test.js            # 10 tests: signup, login, logout, validation
+    └── task.test.js            # 7 tests: CRUD, authorization, validation
+```
+
+**What's tested:**
+- **Unit**: `utils/taskTime.js` — deadline parsing, time remaining, late calculation, edge cases
+- **Integration Auth**: signup (valid/invalid/duplicate), login (valid/invalid), logout
+- **Integration Task**: create, delete, auth guard (can't access other user's tasks), validation
+
+**How it works:**
+- Tests use SQLite in-memory (no MySQL needed)
+- `__tests__/setup.js` mocks `utils/database`, `models/User`, `models/Task`
+- Mock EJS engine returns JSON instead of HTML
+- Supertest agent maintains session across requests
+
+**When to run:**
+- After modifying controllers, routes, or utils
+- Before committing changes
+- As part of CI/CD pipeline
+
 ### Smoke Test
 
 Quick verification to ensure basic functionality after applying fixes:

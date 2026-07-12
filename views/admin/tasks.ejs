@@ -1,6 +1,120 @@
 <style>
-    table.dataTable thead th{
+    table.dataTable thead th {
         text-align: center;
+    }
+
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter,
+    .dataTables_wrapper .dataTables_info,
+    .dataTables_wrapper .dataTables_paginate {
+        color: var(--color-text-secondary);
+        font-size: 0.875rem;
+    }
+
+    .dataTables_wrapper .dataTables_length select,
+    .dataTables_wrapper .dataTables_filter input {
+        border: 1px solid var(--color-gray-300);
+        border-radius: var(--radius-base);
+        padding: 0.35rem 0.5rem;
+        font-size: 0.875rem;
+        color: var(--color-text-primary);
+        background: var(--color-bg-elevated);
+        margin-left: 0.25rem;
+    }
+
+    .dataTables_wrapper .dataTables_length select:focus,
+    .dataTables_wrapper .dataTables_filter input:focus {
+        border-color: var(--color-primary);
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.15);
+    }
+
+    body.theme-dark .dataTables_wrapper .dataTables_length select,
+    body.theme-dark .dataTables_wrapper .dataTables_filter input {
+        background: var(--color-bg-elevated) !important;
+        border-color: var(--color-gray-600) !important;
+        color: var(--color-text-primary) !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        display: inline-block;
+        min-width: 2rem;
+        padding: 0.35rem 0.5rem;
+        margin-left: 2px;
+        border: 1px solid var(--color-gray-300);
+        border-radius: var(--radius-base);
+        background: var(--color-bg-elevated);
+        color: var(--color-text-secondary) !important;
+        text-align: center;
+        cursor: pointer;
+        font-size: 0.875rem;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background: var(--color-gray-100);
+        border-color: var(--color-gray-400);
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #fff !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+        opacity: 0.4;
+        cursor: default;
+        pointer-events: none;
+    }
+
+    body.theme-dark .dataTables_wrapper .dataTables_paginate .paginate_button {
+        background: var(--color-gray-800);
+        border-color: var(--color-gray-600);
+        color: var(--color-text-secondary) !important;
+    }
+
+    body.theme-dark .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background: var(--color-gray-700);
+    }
+
+    body.theme-dark .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #fff !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.previous {
+        margin-left: 0.5rem;
+    }
+
+    .dataTables_wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .dataTables_wrapper .dataTables_length {
+        order: 1;
+    }
+
+    .dataTables_wrapper .dataTables_filter {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .dataTables_wrapper table.dataTable {
+        order: 3;
+        width: 100% !important;
+    }
+
+    .dataTables_wrapper .dataTables_info {
+        order: 4;
+    }
+
+    .dataTables_wrapper .dataTables_paginate {
+        order: 5;
+        margin-left: auto;
     }
 </style>
 
@@ -37,8 +151,8 @@
                 </div>
             </div>
             <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-hover" id="table1">
+                <div class="table-responsive px-3 py-2">
+                    <table class="table table-hover mb-0" id="table1">
                     <thead>
                         <tr>
                             <th>No</th>
@@ -46,7 +160,7 @@
                             <th>Dosen Pengampu</th>
                             <th>Deadline</th>
                             <th>Status</th>
-                            <th colspan="3">Aksi</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -90,17 +204,8 @@
     
 </div>
 
-<script>
-    document.querySelector('#daftarTugas').classList.add('active');
-
-    document.addEventListener('DOMContentLoaded', function () {
-        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-            return new bootstrap.Tooltip(tooltipTriggerEl)
-        })
-    }, false);
-</script>
-
-<script src="assets/extensions/jquery/jquery.min.js"></script>
-<script src="assets/js/pages/datatables.min.js"></script>
-<script src="assets/js/pages/datatables.js"></script>
+<link rel="stylesheet" href="/css/pages/datatables.min.css">
+<script defer src="/assets/extensions/jquery/jquery.min.js"></script>
+<script defer src="/assets/js/pages/datatables.min.js"></script>
+<script defer src="/assets/js/pages/datatables.js"></script>
+<script defer src="/js/admin-tasks.js"></script>

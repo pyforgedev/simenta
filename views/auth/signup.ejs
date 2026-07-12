@@ -12,6 +12,34 @@
                             <p>pastikan untuk memasukan data dengan benar untuk mendaftar</p>
                         </div>
 
+                        <% if (messages.error && messages.error.length > 0) { %>
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <% messages.error.forEach(function(message) { %>
+                                    <%= message %><br>
+                                <% }); %>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        <% } %>
+
+                        <% if (messages.success && messages.success.length > 0) { %>
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                <% messages.success.forEach(function(message) { %>
+                                    <%= message %><br>
+                                <% }); %>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        <% } %>
+
+                        <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                <strong>Validasi gagal:</strong><br>
+                                <% errors.forEach(function(error) { %>
+                                    • <%= error.msg %><br>
+                                <% }); %>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        <% } %>
+
                         <!-- daftar sesi 1 biodata umum -->
                         <form action="/auth/daftar" method="POST" class="needs-validation" novalidate>
                             <input type="hidden" name="_csrf" value="<%= csrfToken %>">

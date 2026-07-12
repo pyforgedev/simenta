@@ -9,7 +9,7 @@ exports.getSignup = (req, res) => {
     });
 };
 
-exports.postSignup = (req, res) => {
+exports.postSignup = async (req, res) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
         return res.status(400).render('auth/signup', {
@@ -18,29 +18,27 @@ exports.postSignup = (req, res) => {
             errors: errors.array()
         });
     }
+    
     const { nama, email, npm, password } = req.body;
-    User.findOne({ where: { email } })
-        .then(user => {
-            if(user) {
-                return res.redirect('/auth/daftar');
-            }
-            return bcrypt.hash(password, 12);
-        })
-        .then(hashedPassword => {
-            return User.create({ nama, email, npm, password: hashedPassword });
-        })
-        .then(result => {
-            console.log('Berhasil Daftar!');
-            res.redirect('/auth/masuk');
-        })
-        .catch(err => {
-            console.error(err);
-            res.status(500).render('error', {
-                pageTitle: 'Error',
-                layout: 'layouts/plain-layout',
-                message: 'Signup failed'
-            });
-        });
+    
+    try {
+        const existingUser = await User.findOne({ where: { email } });
+        if (existingUser) {
+            req.flash('error', 'Email sudah terdaftar');
+            return res.redirect('/auth/daftar');
+        }
+        
+        const hashedPassword = await bcrypt.hash(password, 12);
+        await User.create({ nama, email, npm, password: hashedPassword });
+        
+        console.log('Berhasil Daftar!');
+        req.flash('success', 'Pendaftaran berhasil! Silakan masuk.');
+        res.redirect('/auth/masuk');
+    } catch (err) {
+        console.error(err);
+        req.flash('error', 'Pendaftaran gagal. Silakan coba lagi.');
+        res.redirect('/auth/daftar');
+    }
 };
 
 exports.getLogin = (req, res) => {
@@ -50,7 +48,7 @@ exports.getLogin = (req, res) => {
     })
 }
 
-exports.postLogin = (req, res) => {
+exports.postLogin = async (req, res) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
         return res.status(400).render('auth/login', {
@@ -59,55 +57,44 @@ exports.postLogin = (req, res) => {
             errors: errors.array()
         });
     }
+    
     const { npm, password } = req.body;
-    let foundUser;
-    User.findOne({ where: { npm: npm } })
-        .then(matchUser => {
-            if (!matchUser) {
-                console.log("Invalid credentials");
+    
+    try {
+        const user = await User.findOne({ where: { npm } });
+        if (!user) {
+            req.flash('error', 'NPM atau password salah');
+            return res.redirect('/auth/masuk');
+        }
+        
+        const doMatch = await bcrypt.compare(password, user.password);
+        if (!doMatch) {
+            req.flash('error', 'NPM atau password salah');
+            return res.redirect('/auth/masuk');
+        }
+        
+        req.session.regenerate(err => {
+            if (err) {
+                console.log('Session regeneration error:', err);
+                req.flash('error', 'Gagal membuat sesi. Silakan coba lagi.');
                 return res.redirect('/auth/masuk');
             }
-            foundUser = matchUser;
-            return bcrypt.compare(password, matchUser.password);
-        })
-        .then(doMatch => {
-            if (doMatch) {
-                req.session.regenerate(err => {
-                    if (err) {
-                        console.log('Session regeneration error:', err);
-                        return res.status(500).render('error', { 
-                            pageTitle: 'Error',
-                            layout: 'layouts/plain-layout',
-                            message: 'Session error' 
-                        });
-                    }
-                    req.session.isLoggedIn = true;
-                    req.session.user = foundUser;
-                    req.session.save(err => {
-                        if (err) {
-                            console.log('Session save error:', err);
-                            return res.status(500).render('error', { 
-                                pageTitle: 'Error',
-                                layout: 'layouts/plain-layout',
-                                message: 'Session error' 
-                            });
-                        }
-                        res.redirect('/admin');
-                    });
-                });
-            } else {
-                console.log("Invalid credentials");
-                return res.redirect('/auth/masuk');
-            }
-        })
-        .catch(err => {
-            console.error(err);
-            res.status(500).render('error', {
-                pageTitle: 'Error',
-                layout: 'layouts/plain-layout',
-                message: 'Login failed'
+            req.session.isLoggedIn = true;
+            req.session.user = user;
+            req.session.save(err => {
+                if (err) {
+                    console.log('Session save error:', err);
+                    req.flash('error', 'Gagal menyimpan sesi. Silakan coba lagi.');
+                    return res.redirect('/auth/masuk');
+                }
+                res.redirect('/admin');
             });
         });
+    } catch (err) {
+        console.error(err);
+        req.flash('error', 'Login gagal. Silakan coba lagi.');
+        res.redirect('/auth/masuk');
+    }
 }
 
 exports.postLogout = (req, res) => {

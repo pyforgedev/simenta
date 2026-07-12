@@ -87,6 +87,7 @@ app.use((req, res, next) => {
     res.locals.isAuthenticated = req.session.isLoggedIn;
     res.locals.user = req.user;
     res.locals.csrfToken = req.csrfToken();
+    res.locals.messages = req.flash();
     next();
 });
 
@@ -126,4 +127,4 @@ sequelize.sync()
         //     .listen(process.env.PORT || PORT);
         app.listen(process.env.PORT || PORT);
     })
-    .catch(err => console.log(err));
+    .catch(err => console.log(err));// Test auto-reload

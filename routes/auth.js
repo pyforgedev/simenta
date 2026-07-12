@@ -13,7 +13,7 @@ const loginLimiter = rateLimit({
 });
 
 router.get('/daftar', authController.getSignup);
-router.post('/daftar', loginLimiter, [
+router.post('/daftar', [
     body('nama').trim().notEmpty().withMessage('Nama harus diisi'),
     body('email').isEmail().withMessage('Email tidak valid'),
     body('npm').trim().notEmpty().withMessage('NPM harus diisi'),

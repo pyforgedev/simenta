@@ -219,7 +219,7 @@ body.theme-dark .card-header {
   padding: var(--spacing-md);
 }
 
-.icon-box {
+#hero .icon-box {
   background: var(--color-bg-elevated);
   border-radius: var(--radius-lg);
   padding: var(--spacing-xl);
@@ -228,13 +228,13 @@ body.theme-dark .card-header {
   border: 1px solid transparent;
 }
 
-.icon-box:hover {
+#hero .icon-box:hover {
   box-shadow: var(--shadow-lg);
   transform: translateY(-4px);
   border-color: var(--color-primary);
 }
 
-.icon-box .icon {
+#hero .icon-box .icon {
   width: 72px;
   height: 72px;
   background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
@@ -244,18 +244,22 @@ body.theme-dark .card-header {
   justify-content: center;
   margin: 0 auto var(--spacing-md);
   transition: all var(--transition-base);
+  padding-top: 0;
+  font-size: inherit;
+  color: inherit;
+  line-height: inherit;
 }
 
-.icon-box:hover .icon {
+#hero .icon-box:hover .icon {
   transform: scale(1.1) rotate(5deg);
 }
 
-.icon-box .icon i {
+#hero .icon-box .icon i {
   font-size: 2rem;
   color: #ffffff;
 }
 
-.icon-box .title a {
+#hero .icon-box .title a {
   color: var(--color-text-primary);
   font-weight: 600;
   font-size: 1.25rem;
@@ -263,11 +267,11 @@ body.theme-dark .card-header {
   transition: color var(--transition-fast);
 }
 
-.icon-box .title a:hover {
+#hero .icon-box .title a:hover {
   color: var(--color-primary);
 }
 
-.icon-box .description {
+#hero .icon-box .description {
   color: var(--color-text-secondary);
   line-height: 1.7;
   margin-top: var(--spacing-sm);

@@ -134,12 +134,34 @@ app.js              → Express server entry, middleware, routes, DB sync
 - **User access**: Use `req.user` in controllers (already set by middleware), don't query User separately
 - **Association**: `User.hasMany(Task)` / `Task.belongsTo(User)` creates `userId` foreign key
 
+### UI Notifications (Toastify)
+
+All user-facing notifications MUST use **Toastify** floating toasts. Do NOT use inline Bootstrap
+`.alert` blocks — they push layout and hurt UX.
+
+- **Server-side (primary path)**: set a flash message in controller via `req.flash(type, msg)`,
+  where `type` ∈ `success` | `error` | `info`. Validation errors from `express-validator` are
+  auto-rendered as `warning` toasts (passed as `errors` to the template).
+- **Rendering**: `views/partials/toast.ejs` is already included in all 3 layouts
+  (`auth-layout`, `admin-layout`, `main-layout`). It reads `messages` + `errors` from
+  `res.locals` and shows toasts automatically. No extra wiring needed per page.
+- **Client-side**: call the global `showToast(text, type)` from `public/js/toast.js`
+  (e.g. after AJAX). `type` ∈ `success` | `error` | `info` | `warning`.
+- **Styling**: colors come from design-system tokens in `public/css/toast.css`
+  (overrides base `public/css/pages/toastify.css`). Match the 4 types, don't invent new colors.
+- **Library**: `toastify-js` is self-hosted at `public/js/toastify.min.js` (no CDN dependency).
+  It loads only when a notification exists (conditional in `partials/toast.ejs`). Do not add it to
+  layout `<head>` unconditionally.
+- **Do NOT** use `window.alert()`, Bootstrap alerts, or SweetAlert for routine notifications.
+
 ## Common Pitfalls
 
 1. **HTTPS**: `server.key` and `server.cert` are gitignored - generate before running HTTPS locally
 2. **Admin URLs**: Use `/admin/edit/:id` (with leading slash), not `admin/edit/:id` - see `documentation.txt`
 3. **Sequelize sync**: `sequelize.sync()` runs on startup - don't use `force: true` in production
 4. **Package install**: Always use `docker compose exec app npm install <pkg>` — jangan di host
+5. **Notifications**: Never add inline Bootstrap `.alert` blocks in EJS — use Toastify toasts
+   (see "UI Notifications" convention above). Flash messages auto-render via `partials/toast.ejs`.
 
 ## Testing
 

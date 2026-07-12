@@ -1,0 +1,20 @@
+<% 
+  var toasts = [];
+  if (typeof messages !== 'undefined') {
+    ['error', 'success', 'info'].forEach(function (type) {
+      (messages[type] || []).forEach(function (msg) {
+        toasts.push({ text: msg, type: type });
+      });
+    });
+  }
+  if (typeof errors !== 'undefined') {
+    errors.forEach(function (error) {
+      toasts.push({ text: error.msg, type: 'warning' });
+    });
+  }
+%>
+<% if (toasts.length) { %>
+    <script src="/js/toastify.min.js"></script>
+    <script type="application/json" id="toast-data"><%- JSON.stringify(toasts).replace(/</g, '\\u003c') %></script>
+    <script src="/js/toast.js"></script>
+<% } %>

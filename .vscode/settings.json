@@ -1,0 +1,10 @@
+{
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Write commit messages following strict conventional commit format. Use lowercase prefix from: feat:, fix:, chore:, docs:, refactor:, style:, test:, perf:, ci:, build:. Subject line max 72 characters, no trailing period. Use imperative mood (e.g. 'add' not 'added' or 'adds'). One logical change per commit. Body wraps at 72 chars, explains what and why (not how). For breaking changes, append a blank line then 'BREAKING CHANGE:' footer. Never use feat: for config/examples — use chore: instead."
+    },
+    {
+      "text": "Examples:\n- feat: add product gallery\n- fix: resolve image upload validation error\n- chore: update dependencies\n- docs: add API endpoint documentation\n- refactor: extract auth middleware\n- style: format code with prettier\n- test: add user registration tests\n- perf: optimize database queries"
+    }
+  ]
+}

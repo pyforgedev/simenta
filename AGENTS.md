@@ -5,27 +5,41 @@
 - **Purpose**: Task management application with auth, CRUD, and admin features
 - **Deploy**: Vercel (`vercel.json` configured)
 
-## Critical Commands
+## Docker Setup
+
+### Running the app
+All `npm` commands must run **inside** the app container, never on host.
 
 ```bash
-# Development (auto-reload)
-npm run start:dev
+# Install / update dependencies
+docker compose exec app npm install <pkg>
 
-# Production (requires env vars set)
-npm start
+# Rebuild after Dockerfile / package changes
+docker compose build
+docker compose up -d
 
-# Install dependencies
-npm install
+# View logs
+docker compose logs -f
+
+# Shell into container
+docker compose exec app sh
 ```
+
+Services:
+- **app** → `simenta-app` image, port `3000`, non-root `node` user
+- **db**  → `mysql:8.0`, port `3307:3306`, volume `db_data`, healthcheck
+
+Both services use `restart: "no"` — containers do **not** auto-start on WSL boot.
 
 ## Environment Variables
 
-Required for `npm start`:
+Read from `.env` file in docker-compose (not inline).
+
+Required env vars:
 - `MYSQL_DATABASE_NAME`
 - `MYSQL_DATABASE_USERNAME`
 - `MYSQL_DATABASE_PASSWORD`
-
-Set via `package.json` scripts or `nodemon.json` (gitignored).
+- `MYSQL_DATABASE_HOST` (set to `db` in container, `127.0.0.1` for host tools)
 
 ## Architecture
 
@@ -51,6 +65,6 @@ app.js              → Express server entry, middleware, routes, DB sync
 ## Common Pitfalls
 
 1. **HTTPS**: `server.key` and `server.cert` are gitignored - generate before running HTTPS locally
-2. **Environment vars**: `npm start` requires them inline; use `npm run start:dev` with `nodemon.json` for local dev
-3. **Admin URLs**: Use `/admin/edit/:id` (with leading slash), not `admin/edit/:id` - see `documentation.txt`
-4. **Sequelize sync**: `sequelize.sync()` runs on startup - don't use `force: true` in production
+2. **Admin URLs**: Use `/admin/edit/:id` (with leading slash), not `admin/edit/:id` - see `documentation.txt`
+3. **Sequelize sync**: `sequelize.sync()` runs on startup - don't use `force: true` in production
+4. **Package install**: Always use `docker compose exec app npm install <pkg>` — jangan di host

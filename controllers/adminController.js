@@ -164,18 +164,46 @@ exports.postEditTask = (req, res) => {
     const updatedMataKuliah = req.body.mata_kuliah;
     const updatedDosen = req.body.dosen;
     const updatedDeskripsi = req.body.deskripsi;
-    const updatedDeadline = req.body.deadline !== "" ? req.body.deadline : req.body.oldDate;
+    const updatedDeadline = req.body.deadline && req.body.deadline.trim() !== "" 
+        ? new Date(req.body.deadline)
+        : new Date(req.body.oldDate);
+    
+    if (isNaN(updatedDeadline.getTime())) {
+        return res.status(400).render('admin/edit', {
+            pageTitle: 'Edit Task',
+            layout: 'layouts/admin-layout',
+            errors: [{ msg: 'Deadline tidak valid' }],
+            task: { 
+                id: req.body.taskId,
+                mata_kuliah: req.body.mata_kuliah,
+                dosen: req.body.dosen,
+                deskripsi: req.body.deskripsi,
+                deadline: req.body.oldDate,
+                status: req.body.status
+            }
+        });
+    }
     const updatedStatus = req.body.status;
     Task.findByPk(taskId)
         .then(task => {
-            if (!task || !req.user || task.userId !== req.user.id) {
-                return res.redirect('/');
+            if (!task) {
+                return res.status(404).render('error404', {
+                    pageTitle: '404',
+                    layout: 'layouts/plain-layout'
+                });
             }
-            task.mata_kuliah = updatedMataKuliah,
-            task.dosen = updatedDosen,
-            task.deskripsi = updatedDeskripsi,
-            task.deadline = updatedDeadline,
-            task.status = updatedStatus
+            if (!req.user || task.userId !== req.user.id) {
+                return res.status(403).render('error', {
+                    pageTitle: 'Forbidden',
+                    layout: 'layouts/plain-layout',
+                    message: 'You do not have permission to edit this task'
+                });
+            }
+            task.mata_kuliah = updatedMataKuliah;
+            task.dosen = updatedDosen;
+            task.deskripsi = updatedDeskripsi;
+            task.deadline = updatedDeadline;
+            task.status = updatedStatus;
             return task.save();
         })
         .then(result => {
@@ -197,7 +225,27 @@ exports.postDeleteTask = (req, res) => {
     if (!Number.isInteger(taskId) || taskId <= 0) {
         return res.status(400).redirect('/admin/tugas');
     }
-    Task.destroy({ where: {id: taskId, userId: req.user.id} })
+    if (!req.user) {
+        return res.status(401).redirect('/auth/masuk');
+    }
+    
+    Task.findByPk(taskId)
+        .then(task => {
+            if (!task) {
+                return res.status(404).render('error404', {
+                    pageTitle: '404',
+                    layout: 'layouts/plain-layout'
+                });
+            }
+            if (task.userId !== req.user.id) {
+                return res.status(403).render('error', {
+                    pageTitle: 'Forbidden',
+                    layout: 'layouts/plain-layout',
+                    message: 'You do not have permission to delete this task'
+                });
+            }
+            return task.destroy();
+        })
         .then(result => {
             console.log("Berhasil menghapus tugas");
             res.redirect('/admin/tugas');
@@ -214,7 +262,12 @@ exports.postDeleteTask = (req, res) => {
 
 exports.postEditProfile = (req, res) => {
     const { nama, email, npm, foto_url, password } = req.body;
-    const userId = req.user.id
+    
+    if (!req.user) {
+        return res.status(401).redirect('/auth/masuk');
+    }
+    
+    const userId = req.user.id;
     User.findByPk(userId)
         .then(user => {
             if(!user) {
@@ -232,8 +285,30 @@ exports.postEditProfile = (req, res) => {
                     if (!['http:', 'https:'].includes(url.protocol)) {
                         throw new Error('URL foto harus menggunakan http atau https');
                     }
+                    
+                    const hostname = url.hostname;
+                    const privatePatterns = [
+                        /^localhost$/i,
+                        /^127\./,
+                        /^10\./,
+                        /^172\.(1[6-9]|2[0-9]|3[0-1])\./,
+                        /^192\.168\./,
+                        /^169\.254\./,
+                        /^::1$/,
+                        /^fe80:/i
+                    ];
+                    
+                    for (const pattern of privatePatterns) {
+                        if (pattern.test(hostname)) {
+                            throw new Error('URL foto tidak dapat menggunakan IP internal');
+                        }
+                    }
+                    
+                    if (foto_url.length > 2048) {
+                        throw new Error('URL foto terlalu panjang');
+                    }
                 } catch (err) {
-                    throw new Error('URL foto tidak valid');
+                    throw new Error(err.message || 'URL foto tidak valid');
                 }
             }
             return User.update({ nama, email, npm, foto_url }, {where: {id: userId } });
@@ -254,17 +329,38 @@ exports.postEditProfile = (req, res) => {
 
 exports.postChangePassword = (req, res) => {
     const { oldPw, oldPwConf, newPw } = req.body;
-    if( oldPw === oldPwConf ) {
+    
+    if (!req.user) {
+        return res.status(401).redirect('/auth/masuk');
+    }
+    
+    if (oldPw !== oldPwConf) {
+        return res.status(400).render('admin/profile', {
+            pageTitle: 'Profile',
+            layout: 'layouts/admin-layout',
+            error: 'Password lama tidak cocok'
+        });
+    }
+    
+    if (!newPw || newPw.length < 6) {
+        return res.status(400).render('admin/profile', {
+            pageTitle: 'Profile',
+            layout: 'layouts/admin-layout',
+            error: 'Password baru minimal 6 karakter'
+        });
+    }
+    
+    if(true) {
         User.findOne({ where: {id: req.user.id} })
         .then(foundUser => {
             if(!foundUser) {
-                throw new Error("User not found");
+                throw new Error("User tidak ditemukan");
             }
             return bcrypt.compare(oldPw, foundUser.password);
         })
         .then(isValid => {
             if (!isValid) {
-                throw new Error("Old password incorrect");
+                throw new Error("Password lama salah");
             }
             return bcrypt.hash(newPw, 12);
         })
@@ -273,7 +369,10 @@ exports.postChangePassword = (req, res) => {
         })
         .then(result => {
             console.log("Berhasil mengubah password");
-            res.redirect('/admin/profil');
+            req.session.destroy(err => {
+                if (err) console.error(err);
+                res.redirect('/auth/masuk');
+            });
         })
         .catch(err => {
             console.error(err);
@@ -283,8 +382,5 @@ exports.postChangePassword = (req, res) => {
                 error: err.message
             });
         });
-    } else {
-        console.log('Password Confirmation not match');
-        res.redirect('/admin/profil');
     }
 }

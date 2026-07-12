@@ -140,3 +140,27 @@ app.js              → Express server entry, middleware, routes, DB sync
 2. **Admin URLs**: Use `/admin/edit/:id` (with leading slash), not `admin/edit/:id` - see `documentation.txt`
 3. **Sequelize sync**: `sequelize.sync()` runs on startup - don't use `force: true` in production
 4. **Package install**: Always use `docker compose exec app npm install <pkg>` — jangan di host
+
+## Testing
+
+### Smoke Test
+
+Quick verification to ensure basic functionality after applying fixes:
+
+```bash
+bash docs/test/test-smoke.sh
+```
+
+**What it tests:**
+1. JavaScript syntax validation (node -c)
+2. Environment configuration (.env exists, SESSION_SECRET set)
+3. Docker services running
+4. HTTP response on port 3000
+5. Security headers (Helmet)
+6. Database connection
+
+**When to run:**
+- After applying code fixes
+- After modifying critical files (app.js, controllers, routes)
+- Before committing changes
+- As part of CI/CD pipeline

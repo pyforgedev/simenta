@@ -52,8 +52,8 @@
                                     <div class="col-md-6 col-12">
                                         <div class="form-group">
                                             <label for="deadline">Deadline Tugas</label>
-                                            <input type="hidden" name="oldDate" value="<%= task.deadline %>">
-                                            <input type="date" id="deadline" class="form-control" name="deadline" value="<%= task.deadline %>">
+                                            <input type="hidden" name="oldDate" value="<%= task.deadline ? task.deadline.toISOString().split('T')[0] : '' %>">
+                                            <input type="date" id="deadline" class="form-control" name="deadline" value="<%= task.deadline ? task.deadline.toISOString().split('T')[0] : '' %>">
                                         </div>
                                     </div>
                                     <div class="col-md-6 col-12">

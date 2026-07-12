@@ -24,6 +24,7 @@ router.post('/edit', isAuth, [
     body('mata_kuliah').trim().notEmpty().withMessage('Mata kuliah harus diisi'),
     body('dosen').trim().notEmpty().withMessage('Dosen harus diisi'),
     body('deskripsi').trim().notEmpty().withMessage('Deskripsi harus diisi'),
+    body('deadline').notEmpty().withMessage('Deadline harus diisi').isISO8601().withMessage('Deadline format tidak valid'),
     body('status').notEmpty().withMessage('Status harus diisi')
 ], adminController.postEditTask);
 router.get('/detail/:taskId', isAuth, adminController.getTask)

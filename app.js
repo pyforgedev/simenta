@@ -69,18 +69,27 @@ app.use(morgan('combined', { stream: accessLogStream }));
 
 app.use((req, res, next) => {
     if(!req.session.user) {
-        next();
-    } else {
-        User.findByPk(req.session.user.id)
-            .then(user => {
-                req.user = user;
-                next();
-            })
-            .catch(err => {
-                console.error(err);
-                next();
-            });
+        return next();
     }
+    
+    User.findByPk(req.session.user.id)
+        .then(user => {
+            if (!user) {
+                return req.session.destroy(() => {
+                    res.redirect('/auth/masuk');
+                });
+            }
+            req.user = user;
+            next();
+        })
+        .catch(err => {
+            console.error('Failed to load user:', err);
+            res.status(500).render('error', {
+                pageTitle: 'Error',
+                layout: 'layouts/plain-layout',
+                message: 'Session error. Please login again.'
+            });
+        });
 });
 
 app.use((req, res, next) => {
@@ -117,7 +126,7 @@ app.use((err, req, res, next) => {
 });
 
 User.hasMany(Task);
-Task.belongsTo(User, { constraints: true, onDelete: true });
+Task.belongsTo(User, { constraints: true, onDelete: 'CASCADE' });
 
 // sequelize.sync({ force: true })
 sequelize.sync()

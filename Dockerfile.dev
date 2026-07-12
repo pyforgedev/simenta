@@ -1,0 +1,16 @@
+FROM node:24-alpine
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY --chown=node:node . .
+RUN chown -R node:node /app
+RUN rm -f nodemon.json
+
+USER node
+
+EXPOSE 3000
+
+CMD ["npm", "run", "start:dev"]

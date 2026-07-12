@@ -7,21 +7,79 @@
 
 ## Docker Setup
 
-### Running the app
-All `npm` commands must run **inside** the app container, never on host.
+### Development Mode (Auto-reload)
+
+Use this for development. Code changes sync automatically and nodemon restarts the app.
 
 ```bash
-# Install / update dependencies
-docker compose exec app npm install <pkg>
+# Build development image (first time or after Dockerfile.dev changes)
+docker compose -f docker-compose.yml -f docker-compose.dev.yml build
 
-# Rebuild after Dockerfile / package changes
+# Start development mode
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+# Or run in background
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+
+# View logs
+docker compose -f docker-compose.yml -f docker-compose.dev.yml logs -f app
+
+# Stop
+docker compose -f docker-compose.yml -f docker-compose.dev.yml down
+```
+
+Features:
+- ✅ **Auto-reload**: Changes to `.js`, `.ejs`, `.json` restart app automatically
+- ✅ **Volume mount**: Code syncs between host ↔ container in real-time
+- ✅ **All dependencies**: Includes devDependencies (nodemon, etc.)
+- ✅ **Hot development**: No manual rebuild/restart needed
+
+### Production Mode (Stable)
+
+Use this for production deployment or testing production build.
+
+```bash
+# Build production image
 docker compose build
+
+# Start production mode
 docker compose up -d
 
 # View logs
 docker compose logs -f
 
-# Shell into container
+# Stop
+docker compose down
+```
+
+Features:
+- ✅ **Optimized**: Code baked into image, smaller size
+- ✅ **Stable**: No auto-reload, predictable behavior
+- ✅ **Production deps only**: Excludes devDependencies
+
+### Install packages
+
+All `npm` commands must run **inside** the app container:
+
+```bash
+# Development mode
+docker compose -f docker-compose.yml -f docker-compose.dev.yml exec app npm install <pkg>
+
+# Production mode
+docker compose exec app npm install <pkg>
+
+# After package changes, rebuild
+docker compose -f docker-compose.yml -f docker-compose.dev.yml build  # dev
+docker compose build  # prod
+```
+
+### Shell access
+
+```bash
+# Development mode
+docker compose -f docker-compose.yml -f docker-compose.dev.yml exec app sh
+
+# Production mode
 docker compose exec app sh
 ```
 
@@ -30,6 +88,20 @@ Services:
 - **db**  → `mysql:8.0`, port `3307:3306`, volume `db_data`, healthcheck
 
 Both services use `restart: "no"` — containers do **not** auto-start on WSL boot.
+
+## Quick Start
+
+**Development (with auto-reload):**
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+```
+
+**Production (stable):**
+```bash
+docker compose up -d
+```
+
+**Access:** http://localhost:3000
 
 ## Environment Variables
 

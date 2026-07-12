@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: npx nodemon --config nodemon-docker.json app.js
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      NODE_ENV: development
+      MYSQL_DATABASE_HOST: db
+      MYSQL_DATABASE_NAME: simenta
+      MYSQL_DATABASE_USERNAME: root
+      MYSQL_DATABASE_PASSWORD: root

@@ -4,6 +4,8 @@
     "commitMessage": "Release v${version}",
     "requireCleanWorkingDir": true
   },
-  "npm": false,
+  "npm": {
+    "publish": false
+  },
   "github": false
 }

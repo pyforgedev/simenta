@@ -1,0 +1,9 @@
+{
+  "git": {
+    "tagName": "v${version}",
+    "commitMessage": "Release v${version}",
+    "requireCleanWorkingDir": true
+  },
+  "npm": false,
+  "github": false
+}

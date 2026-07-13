@@ -63,7 +63,7 @@
   --spacing-2xl: 4rem;
 }
 
-body.theme-dark {
+html.theme-dark {
   --color-bg-base: #0a0a0a;
   --color-bg-elevated: #18181b;
   --color-bg-subtle: #27272a;
@@ -211,7 +211,7 @@ button, .btn {
   font-weight: 600;
 }
 
-body.theme-dark .card-header {
+html.theme-dark .card-header {
   border-bottom-color: var(--color-gray-700);
 }
 
@@ -305,7 +305,7 @@ body.theme-dark .card-header {
   padding: var(--spacing-base) var(--spacing-sm);
 }
 
-body.theme-dark .table thead th {
+html.theme-dark .table thead th {
   border-bottom-color: var(--color-gray-700);
 }
 
@@ -315,7 +315,7 @@ body.theme-dark .table thead th {
   border-bottom: 1px solid var(--color-gray-200);
 }
 
-body.theme-dark .table tbody td {
+html.theme-dark .table tbody td {
   border-bottom-color: var(--color-gray-800);
 }
 
@@ -335,8 +335,8 @@ html {
   box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.1);
 }
 
-body.theme-dark .form-control,
-body.theme-dark .form-select {
+html.theme-dark .form-control,
+html.theme-dark .form-select {
   background-color: var(--color-bg-base);
   border-color: var(--color-gray-700);
   color: var(--color-text-primary);
@@ -374,7 +374,7 @@ body.theme-dark .form-select {
   transition: all var(--transition-base);
 }
 
-body.theme-dark .navbar-top {
+html.theme-dark .navbar-top {
   background: var(--color-bg-elevated);
 }
 
@@ -397,7 +397,7 @@ body.theme-dark .navbar-top {
   color: var(--color-primary);
 }
 
-body.theme-dark .dropdown-item:hover {
+html.theme-dark .dropdown-item:hover {
   background-color: var(--color-gray-800);
 }
 

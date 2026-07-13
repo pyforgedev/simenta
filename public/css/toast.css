@@ -134,11 +134,11 @@
     to { transform: scaleX(0); }
 }
 
-body.theme-dark .toastify {
+html.theme-dark .toastify {
     border-color: var(--color-gray-700, #3f3f46);
 }
 
-body.theme-dark .toastify .toast-close:hover {
+html.theme-dark .toastify .toast-close:hover {
     background: var(--color-gray-800, #27272a);
     color: var(--color-gray-100, #f4f4f5);
 }

@@ -4,11 +4,60 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %></title>
+    
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'theme-dark' : 'theme-light';
+          var html = document.documentElement;
+          html.className = t;
+          if (t === 'theme-dark') {
+            html.style.backgroundColor = '#151521';
+            html.style.color = '#c2c2d9';
+          } else {
+            html.style.backgroundColor = '#fff';
+            html.style.color = '#212529';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    
+    <style>
+        html, html *, body, body * {
+            transition-property: border-color, box-shadow, transform, opacity !important;
+            transition-duration: 0.15s !important;
+        }
+        
+        html, body, .navbar, .navbar-white, .sidebar, 
+        .card, .btn, .form-control, #app {
+            transition: none !important;
+        }
+        
+        html.theme-dark, html.theme-dark body { 
+            background-color: #151521 !important; 
+            color: #c2c2d9 !important; 
+        }
+        html.theme-light, html.theme-light body, body { 
+            background-color: #fff !important; 
+            color: #212529 !important;
+        }
+        
+        .navbar-white { margin-left: 300px; background-color: #fff !important; }
+        html.theme-dark .navbar-white { background-color: #1e1e2d !important; }
+        html.theme-dark .text-gray-600 { color: #fff !important; }
+        .content-padding { padding: 2rem; }
+    </style>
+    
     <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/main/app.css">
     <link rel="stylesheet" href="/css/design-system.css">
+    <link rel="stylesheet" href="/css/main/app-dark.css">
+    <link rel="stylesheet" href="/css/fontawesome/all.min.css" />
+    <link rel="shortcut icon" href="/images/logo-icon.svg" type="image/x-icon">
     <link rel="stylesheet" href="/css/pages/toastify.css">
     <link rel="stylesheet" href="/css/toast.css">
-    <title><%= pageTitle %></title>
 </head>
 <body>
     <%- include('../partials/admin-nav') %>
@@ -18,5 +67,57 @@
     <script src="/js/popper.min.js"></script>
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/app.js"></script>
+    <script>
+      (function() {
+        var toggle = document.getElementById('toggle-dark');
+        if (!toggle) return;
+        
+        var originalHandler = toggle.onclick;
+        toggle.onclick = null;
+        
+        toggle.addEventListener('change', function(e) {
+          var html = document.documentElement;
+          var newTheme = e.target.checked ? 'theme-dark' : 'theme-light';
+          
+          html.className = html.className
+            .replace(/theme-(light|dark)/g, '')
+            .trim() + ' ' + newTheme;
+          
+          if (newTheme === 'theme-dark') {
+            html.style.backgroundColor = '#151521';
+            html.style.color = '#c2c2d9';
+          } else {
+            html.style.backgroundColor = '#fff';
+            html.style.color = '#212529';
+          }
+          
+          try {
+            localStorage.setItem('theme', newTheme);
+          } catch (err) {}
+        });
+        
+        var mediaQuery = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+        if (mediaQuery) {
+          mediaQuery.addEventListener('change', function(e) {
+            var html = document.documentElement;
+            var newTheme = e.matches ? 'theme-dark' : 'theme-light';
+            
+            html.className = html.className
+              .replace(/theme-(light|dark)/g, '')
+              .trim() + ' ' + newTheme;
+            
+            if (newTheme === 'theme-dark') {
+              html.style.backgroundColor = '#151521';
+              html.style.color = '#c2c2d9';
+            } else {
+              html.style.backgroundColor = '#fff';
+              html.style.color = '#212529';
+            }
+            
+            if (toggle) toggle.checked = e.matches;
+          });
+        }
+      })();
+    </script>
 </body>
 </html>

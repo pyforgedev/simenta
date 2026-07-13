@@ -7,5 +7,7 @@
   "npm": {
     "publish": false
   },
-  "github": false
+  "github": {
+    "release": true
+  }
 }

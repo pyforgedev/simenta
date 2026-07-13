@@ -440,3 +440,76 @@ html.theme-dark .dropdown-item:hover {
   color: var(--color-text-primary);
   font-weight: 500;
 }
+
+/* ============================================================
+   Theme consistency layer
+   design-system.css loads AFTER app-dark.css. These
+   html.theme-dark rules match mazer's specificity so they
+   win, forcing dark mode to be a PURE RECOLOR of light
+   (identical structure: font sizes, weights, margins,
+   paddings, radii) while unifying every color to the
+   design-system tokens.
+   ============================================================ */
+
+/* Headings: match light (design-system) weight & spacing */
+html.theme-dark h1, html.theme-dark h2, html.theme-dark h3,
+html.theme-dark h4, html.theme-dark h5, html.theme-dark h6 {
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 0;
+  color: var(--color-text-primary);
+}
+
+/* Cards: drop mazer's dark-only bottom margin so spacing == light */
+html.theme-dark .card {
+  margin-bottom: 0;
+}
+
+/* Sidebar: replace mazer hardcoded colors with tokens */
+html.theme-dark .sidebar-wrapper .menu .sidebar-link {
+  color: var(--color-text-secondary);
+}
+html.theme-dark .sidebar-wrapper .menu .sidebar-link i,
+html.theme-dark .sidebar-wrapper .menu .sidebar-link svg {
+  color: var(--color-text-tertiary);
+}
+html.theme-dark .sidebar-wrapper .menu .sidebar-title {
+  color: var(--color-text-secondary);
+}
+html.theme-dark .theme-toggle {
+  color: var(--color-text-secondary);
+}
+html.theme-dark .sidebar-wrapper .menu .sidebar-item.active > .sidebar-link,
+html.theme-dark .sidebar-wrapper .menu .sidebar-item.active > .sidebar-link span,
+html.theme-dark .sidebar-wrapper .menu .sidebar-item.active > .sidebar-link i {
+  color: #ffffff;
+}
+
+/* Slim, themed scrollbars for BOTH themes (consistent) */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+* {
+  scrollbar-width: thin;
+}
+html.theme-dark *::-webkit-scrollbar-track {
+  background: var(--color-bg-base);
+}
+html.theme-dark *::-webkit-scrollbar-thumb {
+  background: var(--color-gray-700);
+  border-radius: 4px;
+}
+html.theme-dark *::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-600);
+}
+*:not(html.theme-dark) *::-webkit-scrollbar-track {
+  background: var(--color-gray-100);
+}
+*:not(html.theme-dark) *::-webkit-scrollbar-thumb {
+  background: var(--color-gray-300);
+  border-radius: 4px;
+}
+*:not(html.theme-dark) *::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-400);
+}

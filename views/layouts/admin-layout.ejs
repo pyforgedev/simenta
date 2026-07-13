@@ -36,24 +36,59 @@
         }
         
         html.theme-dark, html.theme-dark body { 
-            background-color: #151521 !important; 
-            color: #c2c2d9 !important; 
+            background-color: #0a0a0a !important; 
+            color: #fafafa !important; 
         }
         html.theme-light, html.theme-light body, body { 
-            background-color: #fff !important; 
-            color: #212529 !important;
+            background-color: #fafafa !important; 
+            color: #18181b !important;
         }
         
-        .navbar-white { margin-left: 300px; background-color: #fff !important; }
-        html.theme-dark .navbar-white { background-color: #1e1e2d !important; }
-        html.theme-dark .text-gray-600 { color: #fff !important; }
+        .navbar-white { margin-left: 300px; background-color: #ffffff !important; }
+        html.theme-dark .navbar-white { background-color: #18181b !important; }
+        html.theme-dark .text-gray-600 { color: #d4d4d8 !important; }
         .content-padding { padding: 2rem; }
+        
+        html.theme-dark {
+            scrollbar-color: #3f3f46 #0a0a0a !important;
+            scrollbar-width: thin !important;
+        }
+        html.theme-dark *::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        html.theme-dark *::-webkit-scrollbar-track {
+            background: #0a0a0a !important;
+        }
+        html.theme-dark *::-webkit-scrollbar-thumb {
+            background: #3f3f46 !important;
+            border-radius: 4px;
+        }
+        html.theme-dark *::-webkit-scrollbar-thumb:hover {
+            background: #52525b !important;
+        }
+        
+        html.theme-dark input[type="date"] {
+            color-scheme: dark !important;
+            cursor: pointer;
+        }
+        html.theme-dark input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            width: 1.4rem;
+            height: 1.4rem;
+            margin-left: 0.5rem;
+            opacity: 0.85;
+            filter: invert(0.85);
+        }
+        html.theme-dark input[type="date"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+        }
     </style>
     
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/main/app.css">
-    <link rel="stylesheet" href="/css/design-system.css">
     <link rel="stylesheet" href="/css/main/app-dark.css">
+    <link rel="stylesheet" href="/css/design-system.css">
     <link rel="stylesheet" href="/css/fontawesome/all.min.css" />
     <link rel="shortcut icon" href="/images/logo-icon.svg" type="image/x-icon">
     <link rel="stylesheet" href="/css/pages/toastify.css">
